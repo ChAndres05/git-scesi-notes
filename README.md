@@ -179,3 +179,136 @@ También nos dijo que creemos nuestra carpeta para este proyecto, luego hagamos 
 
 ### Fecha de entrega
 Primero dijo 2 de abril, pero luego se cambió al 2 de mayo porque nosotros observamos que la fecha anterior ya había pasado.
+
+
+## CLASE 2
+
+### States y commits
+
+Se mencionó un poco de lo que hicimos la clase pasada y luego ya entramos al tema principal: **los estados de Git** y los **commits**.
+
+### Los estados de Git
+
+Git maneja 3 estados principales:
+
+- **Directorio de trabajo**
+- **Stage area**
+- **Repositorio local**
+
+#### Directorio de trabajo
+
+Es nuestra carpeta local, o sea donde estamos trabajando en la laptop.  
+Ahí creamos, editamos, renombramos o eliminamos archivos, mientras Git observa lo que pasa.
+Dentro de esta fase vimos dos estados importantes:
+
+- **Untracked**: Git ve un archivo nuevo, pero todavía no lo está siguiendo.
+- **Modified**: Git ya conocía ese archivo, pero detectó que su contenido cambió, se eliminó o se renombró.
+
+Cualquier archivo que no esté en el `.gitignore` puede pasar automáticamente a uno de esos estados, dependiendo de lo que hagamos.
+
+#### Stage area
+
+Es el área de espera o preparación.  
+Aquí Git ya vio nuestros cambios, pero todavía no los guardó en el historial.
+En esta parte básicamente le decimos a Git: esto sí lo quiero tomar en cuenta para mi próximo punto de guardado.
+
+#### Repositorio local
+
+Es la fase confirmada.  
+Aquí ya se crea el punto de guardado con los cambios que estaban preparados y esos cambios pasan a formar parte del historial del repositorio.
+También nos mostró el diagrama de las fases de Git, pero de momento solo vimos la parte local.
+
+### Ejemplo que hizo en terminal
+
+Para explicar mejor el tema fue mostrando varios comandos.
+Primero usó:
+
+```bash
+git status
+```
+
+Con eso mostró el estado actual del repositorio y qué archivos estaban siendo observados por Git.
+Luego creó un archivo .gitignore con:
+
+touch .gitignore
+
+Y volvió a usar:
+
+git status
+
+Después entró a editar el README.md con:
+
+nano README.md
+
+Agregó datos, guardó cambios y volvió a revisar el estado con git status.
+También mostró:
+```bash
+git log
+```
+para ver el historial de commits.
+Luego eliminó el README.md y volvió a hacer git status para explicar qué pasa cuando Git ya conocía un archivo y este es eliminado.
+Por una pregunta de un compañero volvió a explicar bien la diferencia entre untracked y modified.
+Sobre git init
+Nos aclaró que git init se aplica a la carpeta donde lo ejecutamos.
+Por eso dijo que no debemos hacerlo en el Escritorio completo, porque si creáramos el repo ahí, Git podría empezar a observar todo lo que hay en el escritorio.
+Por eso nos pidió crear una carpeta aparte, destinada solo para nuestros apuntes y trabajo.
+
+### ¿Qué hace .gitignore?
+
+Luego explicó el uso de .gitignore.
+La idea es decirle a Git qué archivos o carpetas no queremos que vea ni tome en cuenta.
+Por ejemplo, creó un archivo .env con:
+```bash 
+touch .env
+nano .env
+```
+y explicó que ese tipo de archivo normalmente puede guardar llaves, credenciales o datos sensibles que no deberíamos subir al repositorio.
+Si queremos ignorar un archivo o una carpeta, lo escribimos dentro del .gitignore.
+Ejemplos:
+```bash
+.env
+node_modules/
+```
+Nos dijo que una vez agregado al .gitignore, Git ya contempla esa regla y deja de tomar en cuenta ese archivo o carpeta.
+
+### Cómo retroceder cambios
+
+Tocó también un caso muy real: cuando uno programa sin pensar mucho, avanza rápido y luego quiere volver atrás porque algo salió mal.
+Ahí explicó el comando:
+```bash 
+git restore <archivo>
+```
+Este comando hace que el archivo vuelva a su estado anterior.
+Ejemplo:
+```bash
+git restore README.md
+```
+Nos recalcó que esto borra físicamente los cambios que hicimos en ese archivo, así que hay que tener cuidado.
+También vimos que sirve para recuperar archivos eliminados, siempre que Git ya los estuviera siguiendo.
+Pasar archivos al stage area
+Luego entramos a la parte de preparar cambios para un commit.
+Para añadir un archivo específico al stage area:
+```bash
+git add <archivo>
+```
+Ejemplo:
+```bash
+git add README.md
+```
+Si queremos agregar todo lo observado por Git:
+```bash
+git add .
+```
+Ahí también dijo que antes de lanzarnos directo a git add ., primero hay que entender bien todo lo básico.
+Sacar archivos del stage area
+Si no estamos seguros de haber agregado algo al stage area, podemos retroceder con:
+```bash
+git restore --staged <archivo>
+```
+Ejemplo:
+```bash
+git restore --staged README.md
+```
+Esto fue importante porque dijo que examen podría venir una pregunta sobre qué hace exactamente --staged.
+La idea es que el archivo salga del stage area y vuelva al estado anterior, pero sin borrar su contenido 
+del directorio de trabajo.
