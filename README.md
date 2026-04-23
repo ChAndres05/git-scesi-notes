@@ -312,3 +312,135 @@ git restore --staged README.md
 Esto fue importante porque dijo que examen podría venir una pregunta sobre qué hace exactamente --staged.
 La idea es que el archivo salga del stage area y vuelva al estado anterior, pero sin borrar su contenido 
 del directorio de trabajo.
+
+### Hacer commits
+
+Después nos enseñó a hacer commits.
+La forma corta es:
+```bash
+git commit -m "mensaje"
+```
+Explicó que con eso se crea el punto de guardado y los cambios pasan del stage area al repositorio local.
+Luego mostró otra vez:
+```bash
+git log
+y también:
+git log --oneline
+```
+para ver el historial completo o resumido.
+
+- **Deshacer el último commit**
+Explicó cómo deshacer el último commit con:
+```bash
+git reset --soft HEAD~1
+```
+La idea es que el commit desaparece del historial, pero los cambios no se pierden.
+Después dijo que si usamos git log, ese commit ya no aparece, porque regresamos al estado anterior del historial.
+También avisó que este comando hay que usarlo con cuidado y que más adelante explicará por qué puede ser peligroso si se usa mal o sin entender bien sus parámetros.
+Resumen rápido de las 3 fases
+En resumen, el flujo local de Git sería así:
+
+Directorio de trabajo: creo, modifico o elimino archivos.
+
+Stage area: preparo lo que sí quiero guardar.
+Repositorio local: confirmo los cambios con un commit y pasan al historial.
+
+### Buenas prácticas
+Entramos al tema de buenas prácticas.
+La idea fue que no debemos hacer commits de cualquier forma, ni poner mensajes vagos como cambios o cosas así.
+
+### Commits atómicos
+
+La primera buena práctica fue hacer commits atómicos.
+Eso significa que cada commit debe representar un solo cambio lógico, pequeño y completo.
+O sea, si hice una sola mejora concreta, hago un commit por eso.
+No debería mezclar muchas cosas distintas en un solo commit.
+
+Nos puso un ejemplo con una función de suma y otra de multiplicar.
+Un mal commit sería algo como:
+```bash
+git commit -m "added sum and multiply functions"
+```
+Porque ahí se están metiendo dos cambios en un solo commit.
+Lo correcto hubiera sido hacer dos commits, uno para cada cambio.
+También comentó que se puede reescribir el mensaje de un commit, pero que eso cambia el ID del commit.
+Cómo escribir buenos commits
+Nos dijo que los commits deben ser:
+
+descriptivos
+directos
+en inglés
+con verbo imperativo
+
+Ejemplos de verbos imperativos:
+
+- **Add**
+- **Change**
+- **Fix**
+- **Remove**
+
+### Reglas para los mensajes de commit
+
+Las reglas que nos pidió seguir fueron estas:
+
+- **Hacer commits atómicos**
+- **Nada de commits gigantes con muchas cosas mezcladas.**
+- **Usar verbos imperativos**
+
+Ejemplo: Add, Fix, Change, Remove.
+
+No usar punto final ni puntos suspensivos
+Se puede usar coma si hace falta, pero no cerrar con punto.
+No exceder 50 caracteres en la descripción
+La idea es ser corto y claro.
+
+- **Usar prefijos**
+Para que el historial sea más ordenado y semántico.
+
+La forma recomendada fue:
+```bash
+git commit -m "<tipo>: <descripción>"
+
+Ejemplo:
+
+git commit -m "feat: Add new search feature"
+```
+
+### Prefijos
+#### Prefijos que mostró
+
+Los prefijos que vimos fueron:
+
+- **feat: nueva funcionalidad**
+- **fix: corrección de bug**
+- **perf: mejora de rendimiento**
+- **build: cambios de instalación o build**
+- **ci: cambios de integración continua**
+- **docs: cambios en documentación**
+- **refactor: refactorización**
+- **style: formato o estilo**
+- **test: pruebas**
+
+En nuestro caso, como estamos trabajando apuntes en el README.md, el prefijo que más usaremos será:
+docs:
+Commit largo con más detalle
+También explicó qué pasa si el commit necesita más contexto.
+En ese caso se puede usar:
+git commit
+sin -m, y ahí se abre el editor por defecto, que normalmente será vim.
+La primera línea será el título del commit y luego abajo se puede escribir una descripción más detallada del cambio.
+
+#### Lo que quiere en nuestros commits
+
+Nos dijo que quiere que nuestros commits de clase sigan esas reglas:
+
+- **commits atómicos**
+- **verbo imperativo**
+- **sin punto ni puntos suspensivos**
+- **menos de 50 caracteres en la descripción**
+- **con prefijo**
+
+También mencionó que debemos saber los commits que hicimos en clase y que el avance de esta clase 2 podría tomarnos uno o dos commits, dependiendo de cómo lo organicemos.
+
+### Recomendación si faltamos
+Si por algún motivo no podemos entrar a una clase, dijo que al final de los apuntes de esa clase pongamos el motivo de la falta y algo que justifique por qué no asistimos.
