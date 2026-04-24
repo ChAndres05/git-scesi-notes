@@ -443,4 +443,226 @@ Nos dijo que quiere que nuestros commits de clase sigan esas reglas:
 También mencionó que debemos saber los commits que hicimos en clase y que el avance de esta clase 2 podría tomarnos uno o dos commits, dependiendo de cómo lo organicemos.
 
 ### Recomendación si faltamos
-Si por algún motivo no podemos entrar a una clase, dijo que al final de los apuntes de esa clase pongamos el motivo de la falta y algo que justifique por qué no asistimos.
+Si por algún motivo no podemos entrar a una clase, dijo que al final de los apuntes de esa clase pongamos el motivo de la falta y algo que justifique por qué no asistimos. 
+
+## CLASE 3
+
+### GitHub y SSH
+
+Iniciamos la clase en la terminal de Git y esta vez vimos cómo conectar nuestro repositorio local con **GitHub**.
+
+### ¿Qué es GitHub?
+
+GitHub es una plataforma en la nube para alojar proyectos y trabajar con Git.  
+Yo lo entendí como que **Git** crea los puntos de guardado y **GitHub** es el lugar donde esos cambios se suben, se almacenan y se comparten con otras personas.
+
+En otras palabras:
+
+- **Git** = sistema de control de versiones
+- **GitHub** = plataforma donde se suben y socializan esos cambios
+
+### Crear cuenta en GitHub
+
+Primero se empezó creando la cuenta de GitHub.
+
+Nos indicó que pongamos nuestro nombre y que la cuenta sea personal.  
+Fue haciendo todo el proceso paso a paso, desde el registro hasta los captchas.
+
+Después creó un repositorio en GitHub y nos dijo que nosotros también debíamos crear el nuestro para subir el repositorio local donde ya tenemos nuestro `README.md`.
+
+### Crear un repositorio en GitHub
+
+Nos mostró cómo crear el repositorio paso a paso.
+
+La idea fue:
+
+1. Ir a la sección de repositorios en GitHub
+2. Hacer click en **New**
+3. Poner el nombre del repositorio
+4. Si queremos, agregar una descripción
+5. Crear el repositorio
+
+Nos dijo que en este caso no marcó opciones extra al momento de crearlo.
+
+### SSH vs HTTPS
+
+Luego vimos la diferencia entre **SSH** y **HTTPS**.
+
+#### HTTPS
+
+Cuando usamos HTTPS para clonar o subir cambios, GitHub nos pedirá autenticarnos varias veces, incluso con token.  
+Eso se vuelve cansino y molesto.
+
+#### SSH
+
+Con SSH configuramos una llave en nuestra PC o laptop y la enlazamos con GitHub.  
+Así ya no nos pide autenticarnos cada rato.
+
+Por eso nos recalcó que lo recomendable es **usar siempre SSH key**.
+
+### Configuración de SSH
+
+Nos dijo que todo esto lo hagamos en:
+
+- terminal normal si estamos en Linux
+- **Git Bash** si estamos en Windows
+
+El comando importante para generar la llave fue:
+
+```bash
+ssh-keygen -t ed25519 -C "tu-correo@email.com"
+```
+Nos dijo que ese comando puede venir como pregunta de examen, porque sirve para generar la llave SSH.
+
+Después se usa:
+```bash
+cat ~/.ssh/id_ed25519.pub
+```
+Con eso vemos la llave pública y la copiamos.
+Luego en GitHub hay que ir a:
+
+Settings
+SSH and GPG keys
+New SSH key
+
+Ahí pegamos la llave, le ponemos un nombre y la agregamos.
+Después se prueba la conexión con:
+```bash
+ssh -T git@github.com
+```
+Con eso verificamos si la conexión con GitHub usando SSH ya quedó funcionando.
+Conectar el repositorio local con GitHub
+Una vez creado el repo en GitHub, vimos cómo conectar el repositorio local con el remoto.
+
+Primero se agrega el remoto:
+```bash
+git remote add origin git@github.com:TuUser/TuRepo.git
+```
+Nos explicó que:
+remote es el enlace al repositorio externo
+origin es el apodo que Git le da por defecto a esa URL
+Luego se cambia o asegura el nombre de la rama principal con:
+git branch -M main
+Y después se sube el repositorio con:
+```bash 
+git push -u origin main
+```
+Para esto ya debíamos tener:
+el repo local inicializado con git init
+al menos un commit inicial hecho
+Ver commits antes de subir
+También revisó los commits con:
+```bash
+git log --oneline
+```
+Eso nos sirve para ver el historial resumido de commits antes de subir los cambios.
+Subir y bajar cambios
+Luego vimos los comandos para subir y bajar cambios.
+Para subir cambios:
+```bash
+git push origin <rama>
+```
+Por ejemplo:
+git push origin main
+Para bajar cambios del servidor:
+git pull origin <rama>
+
+Por ejemplo:
+git pull origin main
+Clonar un repositorio
+
+Después vimos cómo clonar un repositorio.
+Con SSH:
+```bash
+git clone "git@github.com:TuUser/TuRepo.git"
+```
+Con HTTPS:
+```bash
+git clone "https://github.com/TuUser/TuRepo.git"
+```
+Nos dijo que si por accidente clonamos con HTTPS, podemos cambiar el remoto a SSH con:
+```bash
+git remote set-url origin "git@github.com:TuUser/TuRepo.git"
+```
+Y si queremos ver a qué repositorio remoto está conectado nuestro proyecto:
+```bash
+git remote -v
+```
+Ejemplo práctico que hicimos
+Primero quisimos clonar el repositorio que habíamos subido.
+Después hizo cambios en el README.md y seguimos el flujo normal:
+git status
+git add README.md
+git commit -m "mensaje"
+git push
+
+Ahí fue revisando quién estaba haciendo buenos commits.
+Commit bueno que se vio en clase
+En clase escogió un commit que le pareció bueno, que era algo como:
+git commit -m "docs: add new fruit in README.md"
+Dijo que estaba bien encaminado, pero luego se vio otro commit mejor y se corrigió usando amend.
+
+#### Corregir el último commit
+
+Para corregir el último mensaje del commit vimos:
+```bash
+git commit --amend -m "docs: add pear to fruit list in README.md"
+```
+Con eso se cambia el último mensaje del commit sin hacer uno nuevo aparte.
+
+Luego vimos que al subir con git push usando HTTPS había problemas de autenticación, contraseñas y tokens, y por eso reforzó la idea de que es mejor trabajar con llaves SSH.
+
+#### ¿Por qué es mejor SSH?
+
+Nos quedó claro que con SSH evitamos:
+
+poner contraseña cada rato
+depender de autenticación repetida
+problemas molestos al subir cambios
+
+Por eso repitió que es mejor crear llaves y dejar esa configuración lista desde el principio.
+
+#### Ver cambios en GitHub
+
+Una vez que se subieron los cambios, vimos en GitHub que ya aparecía la modificación en el README.md, en este caso el cambio sobre la pera.
+
+También vimos que en GitHub se puede revisar:
+
+el código
+los commits
+los archivos agregados
+el historial del repositorio
+
+Y nos dijo que eso debíamos hacerlo nosotros mismos porque este trabajo es individual.
+
+### Recomendaciones y notas extra
+
+También habló de algunos beneficios de GitHub para estudiantes y de herramientas que podemos obtener por ser estudiantes.
+
+Mencionó además un bug o detalle con dominios .dev para portafolios, y fue comentando cosas útiles relacionadas con eso.
+
+### Repositorio especial con nuestro nombre
+
+Como último, nos enseñó un truco interesante: crear un repositorio con nuestro mismo nombre de usuario de GitHub.
+
+Dijo que GitHub lo detecta como un repositorio especial y eso nos puede servir como una especie de portafolio o presentación personal, como si fuera un CV más visible.
+
+Nos recomendó hacerlo porque vale puntos extra.
+Nos dijo que ahí pongamos cosas como:
+
+nombre
+descripción
+contactos
+tecnologías que usamos
+
+Y que se vea:
+
+en inglés
+llamativo
+detallado
+
+Y soltó el chiste de que si una empresa nos contrata, ya serían 10 puntos jajajaj.
+
+### Material de clases
+
+También indicó que se creará un Drive para cargar todo el material de las clases.
