@@ -666,3 +666,211 @@ Y soltó el chiste de que si una empresa nos contrata, ya serían 10 puntos jaja
 ### Material de clases
 
 También indicó que se creará un Drive para cargar todo el material de las clases.
+
+## CLASE 4
+
+### Remote, SSH múltiple y checkout
+
+En esta clase vimos más a detalle cómo Git se conecta con repositorios remotos, cómo manejar más de una cuenta de GitHub con SSH y cómo movernos entre commits usando `git checkout`.
+
+La idea principal fue entender que Git no solo guarda cambios localmente, sino que también necesita saber a qué repositorio remoto mandar o traer información.
+
+### Git remote
+
+`git remote` sirve para manejar las conexiones entre nuestro repositorio local y un repositorio remoto, como GitHub.
+Yo lo entendí como un puente entre mi carpeta local y el repositorio en la nube.  
+Ese puente tiene una URL, pero para no escribirla completa cada vez usamos un apodo, que normalmente es `origin`.
+
+### Comandos de remote
+
+```bash
+git remote -v
+```
+
+Muestra las URLs remotas a las que está conectado nuestro repositorio.  
+Sirve para verificar a dónde se están subiendo o desde dónde se están bajando los cambios.
+
+```bash
+git remote add origin "url"
+```
+
+Agrega una conexión remota al repositorio local.  
+`origin` es el apodo que se usa normalmente para referirse a esa URL.
+
+```bash
+git remote set-url origin "nueva-url"
+```
+
+Cambia la URL del repositorio remoto.  
+Sirve cuando queremos cambiar de HTTPS a SSH o cuando queremos que el repositorio apunte a otro remoto.
+
+### SSH múltiple
+
+Después vimos cómo usar varias llaves SSH.
+Esto es útil cuando tenemos más de una cuenta de GitHub en la misma computadora.  
+La idea es que cada cuenta tenga su propia llave SSH para que no se mezclen.
+El auxi lo explicó como si cada cuenta fuera una puerta y cada llave SSH fuera la llave de esa puerta.  
+Si usamos la misma llave para todo, después Git puede confundirse con qué cuenta debe trabajar.
+
+### Comandos para SSH múltiple
+
+```bash
+ssh-keygen -t ed25519 -C "correo@gmail.com" -f ~/.ssh/id_miname
+```
+
+Crea una nueva llave SSH con un nombre específico.  
+La parte importante es `-f`, porque permite guardar la llave con otro nombre y así no sobrescribir una llave anterior.
+
+```bash
+cat ~/.ssh/id_miname.pub
+```
+
+Muestra la llave pública.  
+Esa llave es la que se copia y se agrega en GitHub, dentro de las configuraciones de SSH.
+
+```bash
+ssh -T git@github-miname
+```
+
+Prueba si la conexión SSH funciona con el host configurado.  
+Si todo está bien, GitHub responde indicando que la autenticación fue correcta.
+
+### Archivo config de SSH
+
+Para usar varias llaves SSH se crea un archivo llamado `config` dentro de la carpeta `.ssh`.
+Ese archivo le dice a la computadora qué llave debe usar según el host que escribamos.
+
+Las partes importantes son:
+
+- `Host`: es el alias o apodo de la conexión.
+- `HostName`: es el servidor real al que nos conectamos.
+- `User`: en GitHub siempre se usa `git`.
+- `IdentityFile`: indica la ruta de la llave privada que se usará.
+
+Lo importante es que cada cuenta tenga un `Host` diferente para que Git sepa qué llave usar.
+
+### Clonar con el host correcto
+
+Cuando usamos SSH múltiple, debemos clonar usando el host que configuramos.
+
+```bash
+git clone git@github-miname:usuario/repositorio.git
+```
+
+Este comando clona un repositorio usando el host configurado en el archivo `config`.
+Si usamos el host incorrecto, Git puede intentar trabajar con otra llave y otra cuenta.
+
+### Configuraciones locales
+
+También vimos las configuraciones locales de Git.
+Antes habíamos usado configuraciones globales con `--global`, que afectan a toda la computadora.  
+Pero cuando usamos varias cuentas, puede que queramos que un repositorio use otro nombre y otro correo.
+
+Para eso usamos configuración local, que solo afecta al repositorio actual.
+
+```bash
+git config user.name "Mi nombre"
+```
+
+Configura el nombre de usuario solo para el repositorio actual.
+
+```bash
+git config user.email "correo@gmail.com"
+```
+
+Configura el correo solo para el repositorio actual.
+
+```bash
+git config --list
+```
+
+Muestra las configuraciones actuales de Git.
+La diferencia importante es:
+
+- con `--global` afecta a toda la computadora
+- sin `--global` afecta solo al repositorio actual
+
+Esto importa porque los commits quedan registrados con ese nombre y correo.
+
+### Git checkout
+
+Luego vimos `git checkout`.
+
+Este comando sirve para movernos entre ramas o commits.  
+También permite revisar cómo estaba el proyecto en un punto anterior del historial.
+Yo lo entendí como viajar en el tiempo dentro del repositorio, pero más para mirar que para tocar cosas.
+
+```bash
+git log --oneline
+```
+
+Muestra los commits de forma resumida.  
+Sirve para ver el historial y copiar el hash de algún commit.
+
+```bash
+git checkout <hash>
+```
+
+Nos lleva a un commit antiguo.  
+Sirve para revisar cómo estaba el proyecto en ese momento.
+
+```bash
+git checkout main
+```
+
+Nos devuelve a la rama principal.
+
+```bash
+git checkout <nombre-rama>
+```
+
+Cambia a otra rama existente.
+
+### Detached HEAD
+
+Cuando hacemos checkout a un commit antiguo, Git entra en un estado llamado `Detached HEAD`.
+Esto significa que ya no estamos parados en una rama, sino directamente en un commit.
+
+Se puede revisar el código y ver archivos antiguos, pero no conviene trabajar mucho ahí porque los cambios pueden quedar sueltos si no se guardan en una rama.
+
+```bash
+git checkout -b rama_nueva
+```
+
+Crea una nueva rama desde el punto donde estamos.  
+Sirve para conservar cambios hechos desde un commit antiguo.
+
+```bash
+git log --graph
+```
+
+Muestra el historial con forma de ramas o bifurcaciones.  
+Sirve para ver mejor cómo se separan los commits entre ramas.
+
+### Cuidado antes de hacer checkout
+
+Antes de movernos entre commits o ramas, es mejor revisar el estado del repositorio.
+
+```bash
+git status
+```
+
+Muestra si tenemos cambios pendientes.
+Si hay cambios sin guardar, Git puede no dejarnos hacer checkout para evitar que perdamos trabajo.
+
+### Buenas prácticas con checkout
+
+Lo que me quedó de esta parte es:
+
+- no trabajar mucho tiempo en `Detached HEAD`
+- usar checkout a commits antiguos más que todo para revisar
+- antes de viajar al pasado, dejar limpio el directorio de trabajo
+- si vamos a hacer cambios importantes, mejor crear una rama
+- revisar siempre el estado con `git status`
+
+### Resumen de la clase
+
+En esta clase entendí que `git remote` nos permite conectar nuestro repositorio local con uno remoto.
+También vimos que, si usamos varias cuentas de GitHub, necesitamos varias llaves SSH y un archivo `config` para que Git sepa cuál usar.
+Además, aprendimos que las configuraciones locales sirven para cambiar el nombre y correo solo en un repositorio.
+Por último, vimos que `git checkout` sirve para movernos entre commits o ramas, pero hay que usarlo con cuidado, especialmente cuando entramos en `Detached HEAD`.
