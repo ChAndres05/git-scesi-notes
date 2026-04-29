@@ -874,3 +874,202 @@ En esta clase entendí que `git remote` nos permite conectar nuestro repositorio
 También vimos que, si usamos varias cuentas de GitHub, necesitamos varias llaves SSH y un archivo `config` para que Git sepa cuál usar.
 Además, aprendimos que las configuraciones locales sirven para cambiar el nombre y correo solo en un repositorio.
 Por último, vimos que `git checkout` sirve para movernos entre commits o ramas, pero hay que usarlo con cuidado, especialmente cuando entramos en `Detached HEAD`.
+
+## CLASE 5
+
+### Ramas
+
+Al inicio de la clase nos dejó claro algunos cambios, como que el examen será el **2 de mayo**, y también comentó algunos ajustes en la forma de evaluación.
+
+Luego entramos al tema principal de hoy: **las ramas**.
+
+Nos dijo que una rama es básicamente una **bifurcación** de la rama principal.  
+Yo lo entendí como una copia del código en ese momento, pero en otro camino, para poder trabajar aparte sin arruinar lo principal.
+
+También nos mostró de forma visual cómo se ven las ramas en Git y cómo se van separando y luego juntando otra vez. :contentReference[oaicite:0]{index=0}
+
+### ¿Para qué sirven las ramas?
+
+Las ramas nos permiten trabajar de forma más ordenada.  
+Por ejemplo, si vamos a hacer una nueva funcionalidad, no la hacemos directo en `main`, sino en otra rama. Así podemos probar, avanzar y recién cuando esté bien, unirla.
+
+También explicó que **HEAD** es el puntero que indica en qué rama o en qué punto estamos posicionados actualmente. :contentReference[oaicite:1]{index=1}
+
+### Ver ramas
+
+Primero mostró este comando para ver qué ramas existen:
+
+```bash
+git branch
+```
+Con ese comando podemos listar las ramas disponibles y además ver en cuál estamos parados actualmente.
+
+### Ver el historial de ramas y commits
+
+También usó este comando para ver el historial de forma más visual:
+```bash
+git log --graph --oneline --all
+```
+Con eso se puede ver mejor cómo se van separando las ramas y cómo se conectan con los commits.
+
+### Crear ramas
+
+Luego nos enseñó a crear una rama con:
+```bash
+git branch feature/new-example
+```
+La idea es que esta nueva rama nace desde la rama donde estamos posicionados en ese momento.
+Después volvió a usar:
+```bash
+git branch
+```
+para comprobar que la rama ya existía.
+
+### Cambiarse entre ramas
+
+Para movernos entre ramas vimos checkout y switch.
+
+Con checkout:
+```bash
+git checkout nombre-rama
+```
+Y para crear una rama y movernos directamente a ella:
+```bash
+git checkout -b feature/new-new-branch
+```
+Ese comando ya hace las dos cosas de una vez: la crea y además nos cambia a esa rama.
+
+Luego también mencionó:
+```bash
+git switch feature/new-example
+Git checkout vs git switch
+```
+Nos explicó la diferencia entre ambos.
+
+git checkout es más antiguo y multipropósito, porque sirve para cambiar ramas, moverse entre commits y otras cosas.
+git switch es más moderno y está más enfocado solo en ramas, por eso evita algunos errores y es más claro al usarlo.
+
+### Borrar una rama
+
+También nos enseñó a borrar ramas con:
+```bash
+git branch -D nombre-rama
+```
+Nos dijo que esto se hace normalmente cuando ya terminamos la tarea, ya hicimos el merge y esa rama de trabajo ya no se necesita.
+
+### GitFlow básico
+
+Después entramos a GitFlow básico.
+
+Nos explicó que GitFlow es una forma ordenada de trabajar con ramas para que el proyecto no sea un caos.
+La idea es que cada rama tenga un propósito y que no todos trabajen directamente sobre la principal.
+
+Nos mostró que sin GitFlow todo se ve desordenado, pero con GitFlow ya se entiende mejor qué hace cada rama y de dónde nace cada una.
+
+### Ramas principales
+#### Main
+
+main es la rama principal.
+Nos explicó que normalmente representa lo que ya está listo o en producción.
+
+#### Develop
+
+develop es donde más se trabaja durante el proyecto.
+Ahí van cayendo los cambios que todavía están en proceso o en pruebas antes de llegar a main.
+
+### Ramas de apoyo
+#### Feature
+
+Las ramas feature se usan cuando vamos a crear una característica nueva.
+
+Ejemplos:
+```bash
+feature/sum-function
+feature/add-search-bar
+feature/new-form-user
+```
+Estas ramas nacen desde develop, se trabaja ahí la funcionalidad, luego se fusionan otra vez en develop y después se eliminan.
+
+#### Release
+
+Las ramas release sirven para preparar una versión que ya está cerca de salir.
+Ahí se hacen ajustes finales o pruebas.
+
+Ejemplo:
+```bash
+release/v1.0.0
+```
+También mencionaron una rama de apoyo tipo release para QA, por ejemplo:
+```bash
+git checkout -b releaseqa-sum-function
+```
+#### Hotfix
+
+Las ramas hotfix son para arreglos urgentes, sobre todo si el problema está en producción.
+
+Ejemplos:
+```bash
+hotfix/login-authentication-error
+hotfix/fix-database-connection-leak
+hotfix/security-patch-v1.0.2
+```
+Nos explicó que estas nacen desde main, no desde develop, porque son parches urgentes y no conviene arrastrar cambios inestables.
+
+### Flujo básico que nos explicó
+
+La idea general fue esta:
+
+Crear main
+Crear develop
+Crear una rama para la tarea o funcionalidad
+Trabajar ahí
+Hacer merge a develop
+Luego pasar a main
+Eliminar la rama que ya terminó su trabajo
+
+Eso sería el flujo más ordenado siguiendo GitFlow básico.
+
+### Reglas para nombrar ramas
+
+Nos dijo que no usemos espacios en los nombres de ramas.
+Mejor usar:
+
+-
+_
+o / cuando siga una estructura como feature/nombre-rama
+
+Por ejemplo:
+```bash
+feature/new-example
+feature/new-form-user
+hotfix/api-timeout-emergency
+```
+### Nota que soltó en clase
+
+En medio de la clase también lanzó una de esas notas random y dijo que React es una libreria y no asi un framework 
+
+### Commits y ramas
+
+También nos comentó que con el commit inicial subimos la rama principal y luego ya vamos creando otras ramas según el flujo de trabajo.
+
+Nos dejó como ejemplo de buen commit algo así:
+```bash
+git commit -m "feat: add function sumar in script.js"
+```
+La idea era que el commit sea claro, con prefijo y diciendo exactamente qué se hizo.
+
+Ejemplo rápido que se vio
+
+En los ejemplos fueron saliendo cosas como:
+```bash
+git init
+echo "Landing page" >> README.md
+rm scripts.js
+```
+Más que nada para ir viendo cómo se comportan las ramas con cambios reales.
+
+### Aclaración final
+
+Nos dijo que para esta clase los commits valían hasta las 23:59, solo por esta vez.
+
+Y en general la idea que me quedó es que las ramas sirven para trabajar ordenado, no mezclar todo en main, y seguir un flujo más limpio usando main, develop y ramas de apoyo como feature, release y hotfix.
