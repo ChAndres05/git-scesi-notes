@@ -1073,3 +1073,260 @@ Más que nada para ir viendo cómo se comportan las ramas con cambios reales.
 Nos dijo que para esta clase los commits valían hasta las 23:59, solo por esta vez.
 
 Y en general la idea que me quedó es que las ramas sirven para trabajar ordenado, no mezclar todo en main, y seguir un flujo más limpio usando main, develop y ramas de apoyo como feature, release y hotfix.
+
+## CLASE 6
+
+### Merge, fetch, pull y push
+
+Antes de entrar al tema de hoy, el auxi aclaró algunos puntos del trabajo grupal.  
+Comentó que al final serían **10 commits por persona** aplicando buenas prácticas, ya no solo 5 como se había hablado antes, porque esta tarea ya la había dejado con más anticipación.
+
+También volvió a remarcar que en el `README` grupal deben ir cosas como:
+
+- nombre completo
+- correo
+- celular
+- y la cara o foto de cada integrante
+
+El tema principal de esta clase fue cómo trabajar en equipo **sin pull requests**, o sea, haciendo el flujo más manual.
+
+### ¿Qué es git merge?
+
+`git merge` significa fusión.  
+Nos permite unir ramas para que los cambios de una pasen a otra.
+
+La idea es que si trabajaste en tu rama y todo funcionó bien, no vas copiando commit por commit a `develop`, sino que directamente fusionas la rama completa.
+
+Ejemplo:
+
+```bash
+git merge nombre-rama
+```
+### ¿Qué hace el flag --no-ff?
+
+También explicó que se suele usar:
+```bash
+git merge --no-ff nombre-rama
+```
+--no-ff significa no fast forward.
+
+Lo que hace es que Git no aplana la historia de ramas, sino que mantiene visible que existió una rama y además te fuerza a hacer un commit de merge.
+Eso sirve para auditoría, para que después se vea claramente cuándo hubo una fusión y de qué rama vino.
+
+Si no se usa eso, Git puede dejar todo como si siempre hubiera estado plano en una sola línea y se pierde un poco la visual del trabajo con ramas.
+
+### ¿Qué es git fetch?
+
+git fetch fue explicado como el comando que primero debemos usar para revisar si hubo cambios en el repositorio remoto.
+Yo lo entendí como que Git va, mira y te avisa si hubo cambios nuevos o no.
+No necesariamente te mete esos cambios de una al proyecto, pero sí te informa que existen.
+```bash
+git fetch
+```
+El auxi recalcó bastante que este comando hay que usarlo siempre antes de empezar a trabajar o antes de subir cambios.
+
+### ¿Qué es git pull?
+
+git pull sí trae los cambios del repositorio remoto a tu rama local.
+
+Ejemplo:
+```bash
+git pull origin develop
+```
+Nos dijo que es mejor poner siempre origin y el nombre de la rama para evitar problemas.
+O sea, mejor especificar de dónde estás trayendo los cambios.
+
+### ¿Qué es git push?
+
+git push sube tus cambios al repositorio remoto.
+
+Ejemplo:
+```bash
+git push origin develop
+```
+También dijo que si no es tu repositorio y es la primera vez que subes tu rama, debes hacerlo con -u para que se cree la rama remota y quede enlazada.
+```bash
+git push -u origin nombre-rama
+```
+Después de la primera vez, ya normalmente se puede seguir usando git push sin ese -u.
+
+### Flujo básico de trabajo sin pull requests
+
+La clase estuvo enfocada en trabajar a manito, sin pull requests todavía.
+
+#### El flujo base que nos enseñó fue más o menos este:
+
+git checkout develop
+git fetch
+git pull origin develop
+git checkout nombre-rama
+git merge develop
+
+Solo si hubo cambios nuevos en develop y quieres actualizar tu rama
+Trabajas en tu rama
+```bash
+git push origin nombre-rama
+# o git push -u origin nombre-rama si es la primera vez
+git checkout develop
+git fetch
+git pull origin develop
+git merge --no-ff nombre-rama
+# si hay conflictos, resolver manualmente
+git add .
+git commit
+git branch -D nombre-rama
+git push origin develop
+```
+
+#### La idea general fue:
+
+moverte a develop
+hacer fetch
+hacer pull
+volver a tu rama
+trabajar
+subir cambios
+volver a develop
+traer nuevamente lo último
+hacer el merge
+borrar la rama
+subir develop
+Lo que más repitió
+
+#### Lo que más repitió en toda la clase fue esto:
+```bash
+git fetch
+git pull origin develop
+```
+Nos dijo que eso casi había que aprenderlo como Padre Nuestro.
+
+Porque si no traes los cambios recientes antes de trabajar o antes de fusionar, luego aparecen conflictos más feos o mezclas cosas sin darte cuenta.
+
+### Caso 1: merge limpio
+
+El primer caso fue el ideal, cuando no hay conflictos.
+Si tu rama no choca con cambios recientes en develop, haces el merge y todo sale tranquilo.
+```bash
+git checkout develop
+git fetch
+git pull origin develop
+git merge --no-ff nombre-rama
+```
+Luego Git crea el commit de merge y listo.
+
+Después de eso, como buena práctica, la rama ya usada se borra:
+```bash
+git branch -D nombre-rama
+```
+### Caso 2: merge con conflictos
+
+Luego mostró qué pasa cuando dos ramas tocaron el mismo archivo o la misma parte del archivo y Git ya no sabe con cuál cambio quedarse.
+Ahí aparecen los conflictos.
+Nos mostró que Git mete símbolos raros dentro del archivo, algo así:
+
+<<<<<<< HEAD
+código actual
+=======
+código que viene de la otra rama
+>>>>>>> nombre-rama
+
+La idea es que:
+
+arriba de ======= está un lado del cambio
+abajo de ======= está el otro lado
+y nosotros debemos decidir con cuál quedarnos
+
+Podemos:
+
+quedarnos con uno
+quedarnos con el otro
+o quedarnos con ambos si tiene sentido
+
+Pero hay que borrar esos símbolos y dejar el archivo bien escrito.
+
+Después de resolver el conflicto:
+```bash
+git add .
+git commit
+```
+Y recién ahí se termina bien el merge.
+
+#### Cómo entendí los conflictos
+
+Yo entendi si otra persona ya cambió algo en un archivo y yo también cambié esa misma parte desde mi rama, cuando se intenta unir, Git no puede adivinar cuál debería quedar.
+Entonces nos deja a nosotros la responsabilidad de revisar y decidir.
+Es decir Git detecta el problema, pero el que realmente tiene que entender el código y escoger bien es uno mismo.
+
+### Caso 3: lo más recomendable
+
+La parte más útil de la clase fue cuando explicó que, si tu rama ya se quedó vieja y develop avanzó bastante, lo más recomendable no es esperar hasta el final para chocar con todo en develop.
+
+Lo mejor es traer develop a tu propia rama primero:
+```bash
+git checkout develop
+git fetch
+git pull origin develop
+git checkout mi-rama
+git merge develop
+```
+Si hay conflictos, los arreglas en tu rama, no en develop.
+
+Eso reduce el riesgo de romper la rama principal del equipo y hace que cuando luego fusiones tu rama en develop, haya menos problemas.
+Después de resolver en tu rama:
+```bash
+git add .
+git commit
+```
+Y sigues trabajando normal.
+Luego, cuando ya terminas:
+```bash
+git checkout develop
+git fetch
+git pull origin develop
+git merge --no-ff mi-rama
+git push origin develop
+```
+#### ¿Por qué este tercer caso es mejor?
+
+Porque si tu rama fue creada hace rato y develop ya cambió mucho, entonces al final puedes terminar resolviendo conflictos hasta por cosas que ni tocaste directamente.
+En cambio, si vas actualizando tu rama con develop de vez en cuando, mantienes tu trabajo más al día y el merge final se vuelve más tranquilo.
+No evita todos los conflictos, pero sí reduce bastante el desorden.
+
+### Comunicación en equipo
+
+Otra cosa que recalcó fue la comunicación.
+
+Dijo que cuando alguien haga merge a develop y suba cambios, debería avisar al grupo algo como:
+```bash
+chicos, ya subí cambios a develop, bájenselos
+```
+Porque si nadie avisa nada y todos trabajan como lobos solitarios, los conflictos se acumulan más.
+
+Buenas prácticas que quedaron claras en esta clase:
+
+siempre hacer git fetch y git pull origin develop antes de trabajar
+siempre hacer git fetch y git pull origin develop antes de fusionar en develop
+si tu rama quedó vieja, primero fusiona develop en tu rama
+usar git merge --no-ff para no perder el historial de ramas
+resolver conflictos con calma y revisando manualmente
+borrar ramas terminadas
+avisar al equipo cuando subas cambios importantes a develop
+
+### Sobre el trabajo grupal
+
+También dijo que el trabajo grupal sigue hasta el sábado 2 de mayo a las 21:00.
+
+Remarcó que no espera la octava maravilla del mundo, sino algo simple pero bien trabajado, con muchos commits, buen uso de GitFlow y un README decente.
+Además, dijo que el grupo debe tener logo, y que si se hacen uno bonito para el README grupal hasta podía dar puntos extra.
+
+### Idea final que me quedó
+
+La idea más importante de esta clase fue que trabajar en equipo con Git no es solo hacer commits y ya, sino saber:
+```bash
+cuándo traer cambios
+cuándo fusionar
+cómo resolver conflictos
+cómo no romper develop
+y cómo comunicarse con el equipo
+```
+En resumen, antes de subir o fusionar, primero hay que mirar y traer lo nuevo, y si mi rama ya está desactualizada, mejor arreglarla primero en mi propia rama antes de tocar develop.
