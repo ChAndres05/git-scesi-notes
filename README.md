@@ -1330,3 +1330,180 @@ cómo no romper develop
 y cómo comunicarse con el equipo
 ```
 En resumen, antes de subir o fusionar, primero hay que mirar y traer lo nuevo, y si mi rama ya está desactualizada, mejor arreglarla primero en mi propia rama antes de tocar develop.
+
+## CLASE 7
+
+### Pull Requests
+
+En esta clase vimos los **Pull Requests**, también llamados **PRs**.
+
+Yo lo entendí como la forma más profesional y más segura de trabajar con GitHub en equipo.  
+En vez de que cualquiera haga merge directo a `develop` o `main`, primero se crea una solicitud para que los demás revisen qué cambios se quieren unir al código base.
+
+O sea, el PR sirve para:
+
+- mostrar qué cambios se hicieron
+- revisar el código antes del merge
+- comentar observaciones
+- pedir cambios si algo está mal
+- aprobar recién cuando todo esté correcto
+
+### ¿Por qué usamos PRs si ya podemos trabajar sin ellos?
+
+Porque trabajar directo sobre el repositorio puede ser riesgoso.
+
+El auxi explicó que si cualquiera puede mergear sin avisar ni pedir revisión, se vuelve peligroso, porque:
+
+- alguien puede subir algo mal hecho
+- puede romper código que ya funcionaba
+- puede meter cambios que nadie revisó
+- incluso, en teoría, podría meter código malicioso
+
+Entonces los PRs obligan al equipo a ver y debatir los cambios antes de unirlos.  
+Eso mejora mucho el trabajo grupal y da más control sobre el repositorio.
+
+### Flujo con Pull Requests
+
+La idea general del flujo fue esta:
+
+```bash
+git checkout develop
+git fetch
+git pull origin develop
+git checkout rama
+# agregas -b si todavía no existe y la vas a crear
+
+# si develop tuvo cambios y quieres actualizar tu rama
+git merge develop
+
+# trabajas en tu rama
+git push origin rama
+# si es la primera vez, puedes usar:
+git push -u origin rama
+```
+Después de eso, ya no haces el merge directo desde terminal a develop, sino que vas a GitHub y creas el Pull Request.
+
+### Antes de hacer la PR
+
+El auxi también mostró que antes de lanzar la PR hay que asegurarse de que tu rama esté actualizada.
+
+Por eso el flujo también puede incluir esto:
+```bash
+git checkout develop
+git fetch
+git pull origin develop
+git checkout rama
+git merge develop
+```
+Si ahí aparecen conflictos, toca resolverlos en tu rama:
+```bash
+git add .
+git commit
+git push origin rama
+```
+Y recién después sigues con la Pull Request en GitHub.
+
+### Cómo entendí una PR
+
+Primero trabajas en tu rama, subes tus cambios y luego en GitHub haces una solicitud para decir:
+
+" esto es lo que quiero unir al proyecto, revísenlo primero "
+
+O sea, ya no se trata solo de subir código, sino de pedir revisión y aprobación.
+
+### Protección del repositorio
+
+Luego vimos que solo usar PRs no basta si el repositorio sigue abierto para que cualquiera haga merge directo.
+
+Por eso también mostró que se pueden poner reglas de protección en ramas como:
+
+main
+develop
+
+La idea de proteger ramas es limitar la colaboración directa y obligar a que todo pase por revisión.
+
+### Aprobaciones
+
+Algo importante que mostró fue que una PR puede requerir aprobación antes de fusionarse.
+
+En un grupo de 4, idealmente podrían pedirse hasta 3 aprobaciones antes de aceptar el merge.
+
+También dijo que si alguien pide cambios, no se debería aprobar hasta que esos cambios realmente se hagan.
+Y otro detalle importante:
+si el autor vuelve a subir cambios nuevos al mismo PR, las aprobaciones anteriores pueden invalidarse y se tiene que revisar otra vez.
+
+### Lo que se vio en el ejemplo
+
+En la práctica se hizo algo como una sección de autores y se fueron proponiendo commits para el cambio.
+
+Ahí se vio todo el flujo:
+
+crear rama
+hacer cambios
+commitear
+subir la rama
+abrir PR
+revisar cambios
+comentar
+pedir correcciones
+volver a commitear
+volver a aprobar
+hacer merge
+
+También se hicieron comentarios sobre nombres visibles de autores y pequeños ajustes antes de aprobar.
+
+### Qué cosas se revisan en una PR
+
+La idea no es solo ver si compila o no, sino revisar también cosas como:
+
+si el cambio sí corresponde a la tarea
+si el nombre del commit está bien
+si el código está claro
+si falta corregir algo
+si lo que se quiere mergear realmente conviene
+Cómo crear un PR
+
+Nos dijo que una vez que hagamos:
+```bash
+git push origin rama
+```
+tenemos que ir a GitHub y desde ahí seguir el proceso para abrir la Pull Request.
+
+Básicamente GitHub detecta que subiste una rama nueva y te da la opción de compararla contra develop o main para crear la solicitud.
+
+### Si no soy colaborador invitado
+
+También comentó que sí es posible colaborar aunque no seas colaborador invitado del repositorio, y que eso se vio en clase con un ejemplo.
+La idea general es que GitHub igual tiene formas de colaborar de manera controlada, sin necesidad de darle acceso total a cualquiera.
+
+### Aclaraciones importantes de la clase
+
+Antes de entrar de lleno a PRs, también se aclararon algunas cosas del curso:
+
+el examen seguía programado para el sábado
+el trabajo individual debía estar listo antes del cierre indicado
+el trabajo grupal también tenía hora límite
+después de la hora límite ya no contarían commits nuevos
+el README individual debía estar completo y bien presentado
+Sobre el README individual
+
+El auxi volvió a recordar que el README individual debe tener lo mínimo necesario, por ejemplo:
+
+nombre
+una pequeña presentación
+contacto
+tecnologías que usamos o dominamos
+
+Y si usamos imágenes, mejor ponerlas en una carpeta como images.
+
+### Sobre los commits
+
+También recalcó otra vez que no solo importa subir cosas, sino que se note frecuencia de trabajo.
+La idea sigue siendo:
+
+commits pequeños
+commits frecuentes
+mensajes claros
+buenas prácticas
+
+O sea, no hacer todo al final de golpe.
