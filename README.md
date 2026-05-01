@@ -1507,3 +1507,113 @@ mensajes claros
 buenas prácticas
 
 O sea, no hacer todo al final de golpe.
+
+## CLASE 8
+
+### Qué hacer si aprobaron otro PR antes que el mío
+
+En esta clase el auxi recalcó bastante qué hacer cuando **se aprobó un PR distinto al mío** y ese PR tocó algo que yo también había tocado.
+
+La idea es que en esos casos no me lance a mezclar todo sin pensar, porque ahí pueden aparecer conflictos o cambios raros en mis archivos.
+
+Para eso vimos mucho el uso de **git stash**.
+
+### Git stash
+
+Yo lo entendí como una forma de guardar temporalmente mis cambios sin hacer commit, para poder moverme, actualizarme y luego recuperar lo que estaba haciendo.
+
+Los comandos que vimos fueron estos:
+
+```bash
+git stash
+git stash -m "algo"
+git stash list
+git stash pop
+¿Qué hace cada uno?
+git stash
+```
+Guarda temporalmente mis cambios actuales.
+```bash
+git stash -m "algo"
+```
+Hace lo mismo, pero con un nombre o mensaje para identificar mejor ese stash.
+```bash
+git stash list
+```
+Me muestra la lista de stashes guardados.
+```bash
+git stash pop
+```
+Recupera el stash y lo aplica otra vez sobre mis archivos.
+
+### Cómo entendí el caso práctico
+
+Si otra persona ya logró mergear su PR y tocó algo que yo también modifiqué, entonces una forma ordenada de trabajar sería:
+
+guardar mis cambios con git stash
+traer los cambios nuevos del repositorio
+revisar cómo quedó todo
+volver a aplicar mis cambios con git stash pop
+resolver conflictos si aparecen
+
+O sea, stash sirve bastante para no perder lo que estaba haciendo mientras actualizo mi rama o mi repositorio local.
+
+### Buena práctica después de mergear
+
+Otra cosa que recalcó fue que, por buena práctica, después de que una rama ya cumplió su trabajo y el PR ya fue mergeado, esa rama se debe borrar.
+
+La idea es no dejar ramas viejas acumulándose sin sentido.
+
+Eso mantiene el repositorio más limpio y ordenado.
+
+### Git diff
+
+Casi toda la clase giró también alrededor de git diff.
+
+Yo lo entendí como el comando para comparar cambios y ver diferencias entre archivos, entre el estado actual, lo que está en stage o incluso entre ramas.
+
+### Los comandos que vimos fueron estos:
+
+git diff
+git diff .
+git diff archivo
+git diff --staged .
+git diff --staged archivo
+git diff rama1 rama2
+
+### ¿Qué hace cada uno?
+git diff
+Muestra los cambios que hice pero que todavía no están en stage.
+
+git diff .
+Muestra diferencias del directorio actual.
+
+git diff archivo
+Muestra solo los cambios de un archivo específico.
+
+git diff --staged .
+Muestra los cambios que ya están en stage.
+
+git diff --staged archivo
+Muestra los cambios staged de un archivo específico.
+
+git diff rama1 rama2
+Compara dos ramas y muestra sus diferencias.
+
+Para qué sirve git diff
+La idea principal es que git diff ayuda a revisar bien qué cambió antes de hacer commit, antes de mergear o antes de subir algo.
+
+O sea, no es solo meter git add . y git commit a lo loco, sino ver realmente qué estoy cambiando.
+
+También sirve bastante cuando algo salió mal y quiero entender qué fue lo que cambió exactamente.
+
+### Idea final
+
+Lo más importante de esta clase fue esto:
+
+si otro PR tocó lo mismo que yo, debo actualizarme con cuidado
+git stash me ayuda a guardar temporalmente mi trabajo
+git diff me ayuda a revisar cambios y comparar
+después de mergear un PR, por buena práctica se debe borrar la rama
+
+Fue una clase más de flujo de trabajo real y de revisar cambios con más cuidado, no solo de hacer commits por hacer.
